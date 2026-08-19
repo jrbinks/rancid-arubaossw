@@ -29,6 +29,8 @@ If you want to build these, you will need to copy into the rancid source and adj
 Otherwise, also included are the built versions,
 but paths etc inside them may need adjusting for your environment.
 
+You also need a built hpuifilter binary.
+
 For the built versions:
 
 - Copy `arubaosswlogin.pm` into your rancid bin directory (ie, `/usr/local/rancid/bin` or similar).
