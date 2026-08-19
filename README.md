@@ -10,7 +10,6 @@ This module will *not* provide support for the following:
 
 - Aruba wireless controllers/mobility switches running ArubaOS/AOS - try https://github.com/miken32/rancid-aruba
 - Aruba switches running ArubaOSCX/AOS-CX - try https://github.com/jrbinks/rancid-arubaoscx
-- Modern Aruba switches (e.g, 2930F) running ArubaOS-Switch/AOS-S - this is the new branding for ProvisionOS, and *should* be supported natively in rancid via device type 'hp' (running hlogin/hrancid) but changes may be required [to be tested]
 - HPE Comware devices (a rancid module I've written called cmw will help here, but I need to properly publish it.  You may find old versions floating around, good luck with those ...)
 
 While this module may work on older Procurve-derived devices, and indeed was
@@ -39,7 +38,25 @@ For the built versions:
 Add lines to `rancid.types.conf`:
 
 ```
-TBD
+arubaossw;script;rancid -t arubaossw
+arubaossw;login;arubaosswlogin
+arubaossw;module;arubaossw
+arubaossw;inloop;arubaossw::inloop
+#arubaossw;command;rancid::RunCommand;no page
+# system commands
+# arubaoscx;command;arubaoscx::CommentOutput;show system
+arubaossw;command;arubaossw::CommentOutput;show version
+arubaossw;command;arubaossw::CommentOutput;show config files
+arubaossw;command;arubaossw::CommentOutput;show flash
+# hardware commands
+arubaossw;command;arubaossw::CommentOutput;show modules
+arubaossw;command;arubaossw::CommentOutput;show tech transceivers
+arubaossw;command;arubaossw::CommentOutput;show front-panel-security
+# system state commands
+arubaossw;command;arubaossw::CommentOutput;show system information
+arubaossw;command;arubaossw::CommentOutput;show stack
+arubaossw;command;arubaossw::CommentOutput;show config status
+arubaossw;command;arubaossw::WriteTerm;write term
 ```
 
 Add devices to your `router.db`:
@@ -51,12 +68,10 @@ Add devices to your `router.db`:
 Add clauses to your `.cloginrc`, something like:
 
 ```
-add password 10.0.0.1 {PLACEHOLDER-NOTUSED}
-add identity 10.0.0.1 {~/ssh/id_rancid}
-add user 10.0.0.1 rancid
-add method 10.0.0.1 ssh
-add noenable 10.0.0.1 1
-add cyphertype 10.0.0.1 {aes128-ctr}
+add user 10.0.0.1 admin
+add password 10.0.0.1 {password}
+add method 10.0.0.10 {ssh}
+add autoenable 10.0.0.1 1
 ```
 
 The user you specify will probably need to be in the administrators group on the switch:
@@ -73,15 +88,11 @@ exit
 
 Tested with models from:
 
-- TBD:
-- Aruba TBD 6300 series (e.g. JL658A 6300M)
+- Aruba 2930F
+- Aruba 2530 (YA and YB)
 
 It should mostly work for other models running modern ArubaOS-Switch,
 and maybe older ones running ProvisionOS.
-
-Tested with ArubaOS-CX versions:
-
-- TBD
 
 ## Official Status
 
