@@ -23,7 +23,7 @@ rancid 3.x
 
 ## Installation Instructions
 
-If you want to build these, you will need to copy into the rancid source and adjust Makefiles to include them in the build - sorry.
+If you want to build these, you will need to copy the `*.in` files into the rancid source and adjust Makefiles to include them in the build - sorry.
 
 Otherwise, also included are the built versions,
 but paths etc inside them may need adjusting for your environment.
